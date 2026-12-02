@@ -1,7 +1,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#0b0705;overflow:hidden}
 /* scène 1600x900 mise à l'échelle par JS (diaporama) */
-#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;font-family:'Outfit',system-ui,sans-serif;color:#fff;background:#1a0f0a}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;font-family:"Outfit",system-ui,sans-serif;color:#fff}
 
 /* fond : danseurs + flou + teinte */
 .bg{position:absolute;inset:-40px;background:url(../img/bg-powwow.webp) center/cover;filter:blur(3px) saturate(1.15) brightness(.85);animation:drift 26s ease-in-out infinite alternate}
@@ -94,3 +94,7 @@ html,body{height:100%;background:#0b0705;overflow:hidden}
   background:linear-gradient(180deg,#ffe38a,#f0a02a);box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 26px rgba(255,200,90,.45),inset 0 2px 0 rgba(255,255,255,.7);transition:transform .2s}
 .buy:hover{transform:translateY(-3px) scale(1.04)}
 .buy span{font-size:28px}
+
+/* remplissage des bandes noires : même photo, agrandie, très floutée, fondue avec la scène */
+.bgfill{position:fixed;inset:-60px;background:url(../img/bg-powwow.webp) center/cover;filter:blur(22px) saturate(1.2) brightness(.6);transform:scale(1.1)}
+.bg,.tint{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
